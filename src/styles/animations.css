@@ -1,0 +1,349 @@
+/* Citely — motion layer. Ported from design bundle animations.css. */
+
+@keyframes ct-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+@keyframes ct-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes ct-slide-in-right {
+  from {
+    opacity: 0;
+    transform: translateX(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+@keyframes ct-scale-in {
+  from {
+    opacity: 0;
+    transform: scale(0.94);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+@keyframes ct-bar-fill {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+@keyframes ct-ring-draw {
+  from {
+    stroke-dashoffset: var(--ring-c, 360);
+  }
+  to {
+    stroke-dashoffset: var(--ring-offset, 0);
+  }
+}
+@keyframes ct-num-up {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+@keyframes ct-dot-pulse {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 oklch(0.88 0.185 95 / 0.5);
+  }
+  50% {
+    box-shadow: 0 0 0 10px oklch(0.88 0.185 95 / 0);
+  }
+}
+@keyframes ct-glow-pulse {
+  0%,
+  100% {
+    opacity: 0.55;
+    filter: blur(70px);
+  }
+  50% {
+    opacity: 1;
+    filter: blur(95px);
+  }
+}
+@keyframes ct-bg-glow-1 {
+  0%,
+  100% {
+    transform: translate(0, 0) scale(1);
+    opacity: 0.6;
+  }
+  50% {
+    transform: translate(-20px, 14px) scale(1.08);
+    opacity: 1;
+  }
+}
+@keyframes ct-bg-glow-2 {
+  0%,
+  100% {
+    transform: translate(0, 0) scale(1);
+    opacity: 0.4;
+  }
+  50% {
+    transform: translate(20px, -10px) scale(1.1);
+    opacity: 0.75;
+  }
+}
+@keyframes ct-shimmer-sweep {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(200%);
+  }
+}
+@keyframes ct-pipeline-step {
+  0%,
+  30% {
+    transform: scale(1);
+    opacity: 0.7;
+  }
+  15% {
+    transform: scale(1.3);
+    opacity: 1;
+  }
+}
+@keyframes ct-hl-sweep {
+  from {
+    background-size: 0% 40%;
+  }
+  to {
+    background-size: 100% 40%;
+  }
+}
+@keyframes ct-glow-soft {
+  0%,
+  100% {
+    filter: drop-shadow(0 0 0px oklch(0.88 0.185 95 / 0));
+  }
+  50% {
+    filter: drop-shadow(0 0 14px oklch(0.88 0.185 95 / 0.8));
+  }
+}
+
+.ct-fade-up {
+  animation: ct-fade-up 500ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+.ct-fade-in {
+  animation: ct-fade-in 600ms ease-out both;
+}
+.ct-scale-in {
+  animation: ct-scale-in 500ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+.ct-slide-r {
+  animation: ct-slide-in-right 600ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+.ring-wrap .ring-value {
+  stroke-dasharray: var(--ring-c, 360);
+  animation: ct-ring-draw 1100ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  animation-delay: 200ms;
+}
+.ring-num .ring-num-value {
+  display: inline-block;
+  animation: ct-num-up 600ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  animation-delay: 700ms;
+}
+.ring-num small {
+  display: inline-block;
+  animation: ct-num-up 500ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  animation-delay: 900ms;
+}
+
+.bar-fill.ct-bar {
+  transform-origin: left;
+  animation: ct-bar-fill 900ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+.ct-mark-pulse circle:last-of-type {
+  transform-origin: center;
+  transform-box: fill-box;
+  animation: ct-glow-soft 3s ease-in-out infinite;
+}
+
+.ct-bg-glow-1 {
+  animation: ct-bg-glow-1 9s ease-in-out infinite;
+}
+.ct-bg-glow-2 {
+  animation: ct-bg-glow-2 11s ease-in-out infinite;
+}
+
+.ct-hl-sweep {
+  background-image: linear-gradient(180deg, transparent 60%, oklch(0.88 0.185 95 / 0.6) 60%);
+  background-repeat: no-repeat;
+  background-size: 0% 100%;
+  background-position: 0 0;
+  padding: 0 4px;
+  animation: ct-hl-sweep 900ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  animation-delay: 400ms;
+}
+
+.ct-skel {
+  position: relative;
+  overflow: hidden;
+  background: var(--surface);
+}
+.ct-skel::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    oklch(1 0 0 / 0.07) 50%,
+    transparent 100%
+  );
+  animation: ct-shimmer-sweep 1.6s ease-in-out infinite;
+}
+
+.ct-stagger {
+  animation-delay: calc(var(--i, 0) * 80ms + 200ms);
+}
+
+.ct-pipeline-dot {
+  animation: ct-pipeline-step 1.6s ease-in-out infinite;
+}
+
+.ct-lift {
+  transition: transform 180ms cubic-bezier(0.2, 0.7, 0.2, 1), border-color 180ms, background 180ms;
+}
+.ct-lift:hover {
+  transform: translateY(-1px);
+  border-color: var(--line-2);
+}
+
+.btn-primary {
+  position: relative;
+  overflow: hidden;
+}
+.btn-primary::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -60%;
+  width: 40%;
+  height: 100%;
+  background: linear-gradient(105deg, transparent 30%, oklch(1 0 0 / 0.35) 50%, transparent 70%);
+  transform: skewX(-20deg);
+  transition: left 600ms ease;
+  pointer-events: none;
+}
+.btn-primary:hover::after {
+  left: 130%;
+}
+
+/* Hover tooltip pattern. Default placement is above the trigger; opt into
+   below by setting `data-tooltip-placement="bottom"` on the element. */
+[data-tooltip] {
+  position: relative;
+}
+[data-tooltip]::before,
+[data-tooltip]::after {
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 120ms ease, transform 120ms ease;
+  position: absolute;
+  z-index: 100;
+}
+[data-tooltip]::before {
+  content: attr(data-tooltip);
+  bottom: calc(100% + 8px);
+  left: 50%;
+  transform: translate(-50%, 4px);
+  background: oklch(0.1 0.012 250);
+  color: oklch(0.96 0.005 250);
+  padding: 8px 10px;
+  border-radius: 8px;
+  font-size: 11px;
+  font-weight: 400;
+  line-height: 1.4;
+  white-space: normal;
+  width: max-content;
+  max-width: 220px;
+  border: 1px solid oklch(0.3 0.012 250);
+  box-shadow: 0 12px 32px -12px oklch(0 0 0 / 0.6);
+}
+[data-tooltip]::after {
+  content: '';
+  bottom: calc(100% + 2px);
+  left: 50%;
+  transform: translateX(-50%);
+  border: 5px solid transparent;
+  border-top-color: oklch(0.3 0.012 250);
+}
+[data-tooltip]:hover::before,
+[data-tooltip]:hover::after {
+  opacity: 1;
+}
+[data-tooltip]:hover::before {
+  transform: translate(-50%, 0);
+}
+
+/* Placement: below the trigger — used when there isn't room above
+   (e.g. tooltips inside the sidebar header at the very top of the panel). */
+[data-tooltip][data-tooltip-placement='bottom']::before {
+  bottom: auto;
+  top: calc(100% + 8px);
+  transform: translate(-50%, -4px);
+}
+[data-tooltip][data-tooltip-placement='bottom']::after {
+  bottom: auto;
+  top: calc(100% + 2px);
+  border-top-color: transparent;
+  border-bottom-color: oklch(0.3 0.012 250);
+}
+[data-tooltip][data-tooltip-placement='bottom']:hover::before {
+  transform: translate(-50%, 0);
+}
+
+/* Alignment: keep the tooltip anchored to the left edge of the trigger
+   so it stays inside narrow side panels. */
+[data-tooltip][data-tooltip-align='left']::before {
+  left: 0;
+  transform: translate(0, 4px);
+}
+[data-tooltip][data-tooltip-align='left']::after {
+  left: 12px;
+  transform: translateX(0);
+}
+[data-tooltip][data-tooltip-align='left']:hover::before {
+  transform: translate(0, 0);
+}
+[data-tooltip][data-tooltip-placement='bottom'][data-tooltip-align='left']::before {
+  transform: translate(0, -4px);
+}
+[data-tooltip][data-tooltip-placement='bottom'][data-tooltip-align='left']:hover::before {
+  transform: translate(0, 0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}

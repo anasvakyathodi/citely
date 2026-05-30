@@ -1,0 +1,490 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Privacy Policy — Citely</title>
+    <meta
+      name="description"
+      content="How Citely — AI Search visibility audit — collects, uses, stores, and shares user data."
+    />
+    <style>
+      :root {
+        /* Slate dark palette — ported from Citely tokens.css */
+        --bg: oklch(0.155 0.012 250);
+        --bg-2: oklch(0.185 0.013 250);
+        --surface: oklch(0.215 0.013 250);
+        --surface-2: oklch(0.245 0.013 250);
+        --line: oklch(0.3 0.012 250);
+        --line-2: oklch(0.36 0.012 250);
+        --muted: oklch(0.62 0.015 250);
+        --muted-2: oklch(0.74 0.015 250);
+        --text: oklch(0.96 0.005 250);
+        /* Brand accent — citrine highlighter */
+        --accent: oklch(0.88 0.185 95);
+        --accent-2: oklch(0.78 0.165 90);
+        --accent-glow: oklch(0.88 0.185 95 / 0.18);
+        --score-green: oklch(0.78 0.16 155);
+        --r-md: 10px;
+        --r-lg: 14px;
+        --r-xl: 20px;
+        --shadow-card: 0 1px 0 oklch(1 0 0 / 0.04) inset, 0 12px 32px -16px oklch(0 0 0 / 0.5);
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html,
+      body {
+        margin: 0;
+        font-family: 'Geist', 'Inter', system-ui, -apple-system, sans-serif;
+        background: oklch(0.1 0.01 250);
+        color: var(--text);
+        -webkit-font-smoothing: antialiased;
+        line-height: 1.6;
+      }
+
+      a {
+        color: var(--accent);
+        text-decoration: none;
+      }
+      a:hover {
+        text-decoration: underline;
+      }
+
+      .wrap {
+        max-width: 820px;
+        margin: 0 auto;
+        padding: 48px 24px 96px;
+      }
+
+      /* Header */
+      header {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        padding-bottom: 28px;
+        margin-bottom: 36px;
+        border-bottom: 1px solid var(--line);
+      }
+      .mark {
+        width: 40px;
+        height: 40px;
+        border-radius: 11px;
+        background: var(--accent);
+        color: oklch(0.18 0.05 90);
+        display: grid;
+        place-items: center;
+        font-weight: 700;
+        font-size: 22px;
+        flex: none;
+        box-shadow: 0 0 0 1px oklch(0.88 0.185 95 / 0.5), 0 8px 24px -10px var(--accent-glow);
+      }
+      .brand h1 {
+        margin: 0;
+        font-size: 18px;
+        letter-spacing: -0.01em;
+      }
+      .brand p {
+        margin: 2px 0 0;
+        font-size: 13px;
+        color: var(--muted);
+      }
+
+      h2 {
+        font-size: 15px;
+        letter-spacing: -0.01em;
+        margin: 40px 0 14px;
+        padding-bottom: 8px;
+        border-bottom: 1px solid var(--line);
+        color: var(--text);
+      }
+      h3 {
+        font-size: 14px;
+        margin: 22px 0 8px;
+        color: var(--muted-2);
+      }
+      p,
+      li {
+        font-size: 14px;
+        color: var(--muted-2);
+      }
+      strong {
+        color: var(--text);
+        font-weight: 600;
+      }
+      ul {
+        padding-left: 20px;
+      }
+      li {
+        margin: 6px 0;
+      }
+
+      .meta {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-bottom: 24px;
+      }
+      .chip {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 5px 11px;
+        border-radius: 999px;
+        font-size: 12px;
+        font-weight: 500;
+        background: var(--surface);
+        color: var(--muted-2);
+        border: 1px solid var(--line);
+      }
+      .chip-accent {
+        background: var(--accent-glow);
+        border-color: oklch(0.88 0.185 95 / 0.4);
+        color: var(--accent);
+      }
+
+      .lede {
+        background: var(--bg-2);
+        border: 1px solid var(--line);
+        border-radius: var(--r-lg);
+        padding: 18px 20px;
+        box-shadow: var(--shadow-card);
+        margin-bottom: 8px;
+      }
+      .lede p {
+        margin: 0;
+        color: var(--muted-2);
+      }
+
+      .card {
+        background: var(--bg-2);
+        border: 1px solid var(--line);
+        border-radius: var(--r-lg);
+        padding: 2px 20px 8px;
+        margin: 12px 0;
+      }
+
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        margin: 14px 0;
+        font-size: 13px;
+        overflow: hidden;
+        border-radius: var(--r-md);
+        border: 1px solid var(--line);
+      }
+      th,
+      td {
+        text-align: left;
+        padding: 10px 12px;
+        border-bottom: 1px solid var(--line);
+        vertical-align: top;
+        color: var(--muted-2);
+      }
+      th {
+        background: var(--surface);
+        color: var(--text);
+        font-weight: 600;
+        font-size: 12px;
+        letter-spacing: 0.01em;
+      }
+      tr:last-child td {
+        border-bottom: none;
+      }
+      td:first-child {
+        color: var(--text);
+        font-weight: 500;
+        white-space: nowrap;
+      }
+      code {
+        font-family: 'JetBrains Mono', ui-monospace, monospace;
+        font-size: 12px;
+        background: oklch(0.13 0.012 250);
+        border: 1px solid var(--line);
+        border-radius: 5px;
+        padding: 1px 6px;
+        color: var(--muted-2);
+      }
+
+      .pill-no {
+        color: var(--score-green);
+        font-weight: 600;
+      }
+
+      footer {
+        margin-top: 48px;
+        padding-top: 24px;
+        border-top: 1px solid var(--line);
+        font-size: 13px;
+        color: var(--muted);
+      }
+      :focus-visible {
+        outline: 2px solid var(--accent);
+        outline-offset: 2px;
+      }
+    </style>
+  </head>
+  <body>
+    <main class="wrap">
+      <header>
+        <div class="mark" aria-hidden="true">C</div>
+        <div class="brand">
+          <h1>Citely — Privacy Policy</h1>
+          <p>AI Search visibility audit · Chrome Extension</p>
+        </div>
+      </header>
+
+      <div class="meta">
+        <span class="chip chip-accent">Local-first</span>
+        <span class="chip">Effective: May 30, 2026</span>
+        <span class="chip">Last updated: May 30, 2026</span>
+        <span class="chip">Developer: anasvakyathodi</span>
+      </div>
+
+      <div class="lede">
+        <p>
+          Citely audits a single open webpage for AI Search visibility (Google AI Overviews,
+          Perplexity, ChatGPT Search, and Gemini) and returns a 0–100 score with fix suggestions.
+          This policy explains, completely, <strong>what data Citely collects, how it is used,
+          where it is stored, and every party it is shared with</strong>. No category is omitted.
+          Questions: <a href="mailto:anasvakyathodi@gmail.com">anasvakyathodi@gmail.com</a>.
+        </p>
+      </div>
+
+      <h2>1. Summary</h2>
+      <ul>
+        <li>
+          Citely is <strong>local-first</strong>. By default, audits run entirely on your device
+          using Chrome's built-in Gemini Nano model. <strong>No page data leaves your computer in
+          this mode.</strong>
+        </li>
+        <li>
+          Citely uses <strong>no analytics, tracking, telemetry, advertising, or server-side
+          logging</strong>. The developer operates <strong>no backend server</strong> that receives
+          your audit data.
+        </li>
+        <li>
+          All settings and audit history are stored <strong>only</strong> in your browser's local
+          storage (<code>chrome.storage.local</code>) on your device.
+        </li>
+        <li>
+          Data leaves your device in only <strong>two</strong> optional situations, both controlled
+          by you: (1) <strong>Bring-Your-Own-Key (BYOK)</strong> mode sends page content to the AI
+          provider you select, using your own API key; (2) submitting the
+          <strong>premium waitlist</strong> form sends your email to our form provider, Formspree.
+        </li>
+      </ul>
+
+      <h2>2. Data Citely Collects and Processes</h2>
+      <p>
+        Citely processes the following data <strong>only when you actively run an audit</strong>
+        (clicking "Run audit", clicking the toolbar icon, or pressing the keyboard shortcut) or when
+        you take a specific action described below.
+      </p>
+
+      <div class="card">
+        <h3>2.1 Website content (the page you choose to audit)</h3>
+        <ul>
+          <li>The <strong>URL and page title</strong> of the active tab.</li>
+          <li>
+            The <strong>rendered page content</strong> — its headings, structured data
+            (<code>JSON-LD</code> schema), and visible text — captured via a single, one-shot
+            snapshot. Citely uses <strong>no persistent content scripts</strong>.
+          </li>
+          <li>
+            The <strong>raw HTML</strong> of the audited URL, fetched directly from that website's
+            own server to compare server-rendered vs. browser-rendered content. This fetch is made
+            <strong>without your cookies or credentials</strong> (<code>credentials: 'omit'</code>)
+            and is bounded in time and size.
+          </li>
+        </ul>
+        <p>
+          Citely accesses page content <strong>only for the specific page you choose to audit</strong>,
+          at the moment you request the audit. It does not read pages in the background or pages you
+          have not audited.
+        </p>
+        <h3>2.2 Settings and preferences</h3>
+        <p>
+          Engine choice (on-device vs. BYOK), scoring weights, theme, and — if you use BYOK mode —
+          the <strong>AI provider you selected and the API key you entered</strong>.
+        </p>
+        <h3>2.3 Audit history</h3>
+        <p>
+          The results of your <strong>most recent audits (up to the last 50)</strong>, including the
+          audited URL, title, scores, and suggestions.
+        </p>
+        <h3>2.4 Waitlist information (only if you choose to submit it)</h3>
+        <p>
+          Your <strong>email address</strong>, and optionally a <strong>self-selected role</strong>
+          and a <strong>free-form note</strong>, plus the in-product location you submitted from.
+          Collected <strong>only</strong> when you click "Get early access" / "Join the waitlist".
+        </p>
+      </div>
+
+      <p>
+        Citely does <strong>not</strong> collect: personal identifiers beyond the email you
+        voluntarily provide, health data, financial/payment data, authentication credentials for
+        other sites, location data, web-browsing history beyond pages you explicitly audit, or
+        keystroke/mouse activity.
+      </p>
+
+      <h2>3. How Citely Uses Data</h2>
+      <table>
+        <thead>
+          <tr><th>Data</th><th>Purpose</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Active tab URL &amp; title</td><td>Label the audit and display it in the report header</td></tr>
+          <tr><td>Page content &amp; raw HTML</td><td>Compute the AI-visibility audit (schema, server-side rendering, answer structure, content density) and generate fix suggestions</td></tr>
+          <tr><td>Settings &amp; API key</td><td>Run the audit using your chosen engine; remember your preferences</td></tr>
+          <tr><td>Audit history</td><td>Let you review and compare your past audits</td></tr>
+          <tr><td>Waitlist email/role/note</td><td>Contact you about early access to premium citation tracking</td></tr>
+        </tbody>
+      </table>
+      <p>
+        Citely does <strong>not</strong> use any data for advertising, profiling, resale, training
+        of the developer's own models, or any purpose unrelated to the single function above.
+      </p>
+
+      <h2>4. Where Data Is Stored</h2>
+      <ul>
+        <li>
+          <strong>Settings, your API key, and audit history</strong> are stored
+          <strong>locally on your device</strong> in <code>chrome.storage.local</code>. This data is
+          <strong>not</strong> synced to other devices and is <strong>not</strong> transmitted to the
+          developer or any server controlled by the developer.
+        </li>
+        <li>
+          <strong>Page content processed in on-device mode</strong> is held only transiently in
+          memory to compute the audit and is <strong>not</strong> transmitted anywhere.
+        </li>
+        <li>
+          Uninstalling the extension removes its local storage. You can also clear history and
+          settings from within the extension at any time.
+        </li>
+      </ul>
+
+      <h2>5. How Data Is Shared — and With Whom (All Parties)</h2>
+      <p>
+        Citely shares data with external parties <strong>only</strong> in the two optional,
+        user-initiated situations below. There are no other recipients of your data.
+      </p>
+
+      <h3>5.1 On-device mode (default) — no sharing</h3>
+      <p>
+        When the on-device engine (Chrome's built-in Gemini Nano) is used, your page content and
+        audit results <strong>never leave your device</strong>. No third party receives this data.
+      </p>
+
+      <h3>5.2 Bring-Your-Own-Key (BYOK) mode — only the provider you choose</h3>
+      <p>
+        If you explicitly enable BYOK mode and enter your own API key, the content of the page being
+        audited (and the analysis prompt) is sent to the AI provider <strong>you select</strong>, so
+        it can return the analysis. Possible recipients:
+      </p>
+      <table>
+        <thead>
+          <tr><th>Provider (you choose one)</th><th>Endpoint</th><th>What is sent</th><th>Their policy</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>OpenAI</td><td><code>api.openai.com</code></td><td>Audit prompt with page content + your API key</td><td><a href="https://openai.com/policies/privacy-policy" rel="nofollow">openai.com</a></td></tr>
+          <tr><td>Anthropic</td><td><code>api.anthropic.com</code></td><td>Audit prompt with page content + your API key</td><td><a href="https://www.anthropic.com/legal/privacy" rel="nofollow">anthropic.com</a></td></tr>
+          <tr><td>Google (Gemini API)</td><td><code>generativelanguage.googleapis.com</code></td><td>Audit prompt with page content + your API key</td><td><a href="https://policies.google.com/privacy" rel="nofollow">policies.google.com</a></td></tr>
+        </tbody>
+      </table>
+      <p>
+        Data sent in BYOK mode is governed by <strong>your own account and agreement</strong> with
+        that provider. Citely does not receive, store, or proxy this traffic — the request goes
+        directly from your browser to the provider you chose.
+      </p>
+
+      <h3>5.3 Premium waitlist — Formspree only</h3>
+      <p>
+        If you submit the waitlist form, your email and any optional role/note are sent to
+        <strong>Formspree</strong>, our form-handling provider, so we can contact you about early
+        access.
+      </p>
+      <table>
+        <thead>
+          <tr><th>Party</th><th>Data shared</th><th>Purpose</th><th>Their policy</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Formspree, Inc.</td><td>Email, optional role, optional note, submission source</td><td>Deliver your waitlist signup to the developer</td><td><a href="https://formspree.io/legal/privacy-policy" rel="nofollow">formspree.io</a></td></tr>
+        </tbody>
+      </table>
+
+      <h3>5.4 The audited website's own server</h3>
+      <p>
+        When Citely fetches the raw HTML of the page you audit (§2.1), that request goes to
+        <strong>the website you are auditing</strong>, exactly as a normal page request would, but
+        <strong>without your cookies or credentials</strong>. No data of yours beyond a standard HTTP
+        request is shared with that site.
+      </p>
+
+      <h3>5.5 No other sharing</h3>
+      <p>
+        Citely does <strong>not</strong> sell or transfer your data to third parties, does
+        <strong>not</strong> use it for purposes unrelated to its single function, and does
+        <strong>not</strong> use it to determine creditworthiness or for lending. There are no
+        analytics or advertising SDKs in the extension.
+      </p>
+
+      <h2>6. Data Retention and Deletion</h2>
+      <ul>
+        <li>
+          <strong>Audit history</strong>: retained locally up to the most recent 50 audits; older
+          audits are automatically discarded. Clear it anytime in the extension.
+        </li>
+        <li>
+          <strong>Settings and API key</strong>: retained locally until you change them, clear them,
+          or uninstall the extension.
+        </li>
+        <li>
+          <strong>Waitlist email</strong>: retained by the developer (via Formspree) until you ask us
+          to delete it. Email the contact address below to request deletion.
+        </li>
+      </ul>
+
+      <h2>7. Security</h2>
+      <ul>
+        <li>
+          Your BYOK API key is stored locally in <code>chrome.storage.local</code> and is sent only
+          to the provider it belongs to, over HTTPS.
+        </li>
+        <li>
+          All external network requests (BYOK providers, Formspree, and HTML fetches) use HTTPS.
+        </li>
+        <li>
+          Because Citely keeps audit data on your device by default, the primary control over that
+          data is your own browser and operating-system security.
+        </li>
+      </ul>
+
+      <h2>8. Children's Privacy</h2>
+      <p>
+        Citely is a professional SEO tool and is not directed to children under 13. We do not
+        knowingly collect data from children.
+      </p>
+
+      <h2>9. Changes to This Policy</h2>
+      <p>
+        We may update this policy as the extension evolves. Material changes will be reflected by
+        updating the "Last updated" date above and, where required, through an in-product notice.
+        Continued use after an update constitutes acceptance of the revised policy.
+      </p>
+
+      <h2>10. Contact</h2>
+      <p>
+        For privacy questions or data-deletion requests, contact
+        <a href="mailto:anasvakyathodi@gmail.com">anasvakyathodi@gmail.com</a>.
+      </p>
+
+      <footer>
+        © 2026 Citely · anasvakyathodi. This policy describes the data practices of the Citely Chrome
+        extension and is published to satisfy the Chrome Web Store User Data Privacy program policy.
+      </footer>
+    </main>
+  </body>
+</html>

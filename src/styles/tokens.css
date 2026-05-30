@@ -1,0 +1,295 @@
+/* Citely — design tokens & base. Ported from design bundle styles.css. */
+
+:root {
+  /* Slate dark palette */
+  --bg: oklch(0.155 0.012 250);
+  --bg-2: oklch(0.185 0.013 250);
+  --surface: oklch(0.215 0.013 250);
+  --surface-2: oklch(0.245 0.013 250);
+  --line: oklch(0.3 0.012 250);
+  --line-2: oklch(0.36 0.012 250);
+  --muted: oklch(0.62 0.015 250);
+  --muted-2: oklch(0.74 0.015 250);
+  --text: oklch(0.96 0.005 250);
+
+  /* Light surface (welcome / full report) */
+  --light-bg: oklch(0.985 0.003 95);
+  --light-bg-2: oklch(0.965 0.004 95);
+  --light-surface: oklch(1 0 0);
+  --light-line: oklch(0.91 0.005 250);
+  --light-line-2: oklch(0.84 0.008 250);
+  --light-muted: oklch(0.5 0.012 250);
+  --light-text: oklch(0.22 0.012 250);
+
+  /* Brand accent — citrine highlighter */
+  --accent: oklch(0.88 0.185 95);
+  --accent-2: oklch(0.78 0.165 90);
+  --accent-glow: oklch(0.88 0.185 95 / 0.18);
+
+  /* Score scale */
+  --score-red: oklch(0.72 0.18 25);
+  --score-red-bg: oklch(0.72 0.18 25 / 0.12);
+  --score-amber: oklch(0.82 0.155 75);
+  --score-amber-bg: oklch(0.82 0.155 75 / 0.12);
+  --score-green: oklch(0.78 0.16 155);
+  --score-green-bg: oklch(0.78 0.16 155 / 0.12);
+
+  --r-sm: 6px;
+  --r-md: 10px;
+  --r-lg: 14px;
+  --r-xl: 20px;
+
+  --shadow-card: 0 1px 0 oklch(1 0 0 / 0.04) inset, 0 12px 32px -16px oklch(0 0 0 / 0.5);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  font-family: 'Geist', 'Inter', system-ui, -apple-system, sans-serif;
+  background: oklch(0.1 0.01 250);
+  color: var(--text);
+  font-feature-settings: 'cv11', 'ss01', 'tnum';
+  -webkit-font-smoothing: antialiased;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+}
+
+/* ---------- Reusable primitives ---------- */
+
+.mono {
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-feature-settings: 'tnum';
+}
+
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+.surface {
+  background: var(--bg);
+  color: var(--text);
+}
+
+.sidebar {
+  width: 420px;
+  height: 100%;
+  background: var(--bg);
+  color: var(--text);
+  display: flex;
+  flex-direction: column;
+  border-left: 1px solid oklch(0 0 0 / 0.6);
+}
+
+/* Score ring */
+.ring-wrap {
+  position: relative;
+}
+.ring-wrap svg {
+  width: 100%;
+  height: 100%;
+  transform: rotate(-90deg);
+}
+.ring-wrap .ring-track {
+  stroke: var(--surface-2);
+}
+.ring-wrap .ring-value {
+  transition: stroke-dashoffset 600ms cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.ring-num {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Geist', sans-serif;
+  font-weight: 600;
+  font-size: 44px;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+}
+.ring-num small {
+  font-size: 14px;
+  color: var(--muted);
+  margin-top: 6px;
+  font-weight: 500;
+}
+
+/* Score bars (sub-scores) */
+.bar-track {
+  height: 6px;
+  background: var(--surface-2);
+  border-radius: 999px;
+  overflow: hidden;
+  position: relative;
+}
+.bar-fill {
+  height: 100%;
+  border-radius: 999px;
+}
+
+/* Chip / pill */
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 8px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  background: var(--surface);
+  color: var(--muted-2);
+  border: 1px solid var(--line);
+}
+.chip-accent {
+  background: var(--accent-glow);
+  border-color: oklch(0.88 0.185 95 / 0.4);
+  color: var(--accent);
+}
+.chip-dot::before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+  background: currentColor;
+  display: inline-block;
+}
+
+/* Button primitives */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--text);
+  border-radius: 8px;
+  padding: 9px 14px;
+  font-size: 13px;
+  font-weight: 500;
+  transition: background 120ms, border-color 120ms;
+}
+.btn:hover {
+  background: var(--surface-2);
+  border-color: var(--line-2);
+}
+.btn-primary {
+  background: var(--accent);
+  border-color: oklch(0.88 0.185 95);
+  color: oklch(0.18 0.05 90);
+  font-weight: 600;
+}
+.btn-primary:hover {
+  background: oklch(0.92 0.185 95);
+}
+.btn-ghost {
+  background: transparent;
+  border-color: transparent;
+  color: var(--muted-2);
+}
+.btn-ghost:hover {
+  background: var(--surface);
+}
+
+/* Code blocks */
+.code {
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: 12px;
+  line-height: 1.55;
+  background: oklch(0.13 0.012 250);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 12px 14px;
+  color: var(--muted-2);
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+.code .tag {
+  color: oklch(0.8 0.13 250);
+}
+.code .attr {
+  color: oklch(0.85 0.12 95);
+}
+.code .str {
+  color: oklch(0.82 0.13 155);
+}
+.code .missing {
+  background: oklch(0.72 0.18 25 / 0.18);
+  color: oklch(0.85 0.16 25);
+  padding: 0 4px;
+  border-radius: 3px;
+}
+.code .added {
+  background: oklch(0.78 0.16 155 / 0.16);
+  color: oklch(0.85 0.14 155);
+  padding: 0 4px;
+  border-radius: 3px;
+}
+
+/* Scrollbar (cosmetic) */
+.scroll {
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--line-2) transparent;
+}
+.scroll::-webkit-scrollbar {
+  width: 8px;
+}
+.scroll::-webkit-scrollbar-thumb {
+  background: var(--line-2);
+  border-radius: 999px;
+}
+
+/* Page placeholder behind the sidebar (demo only) */
+.page-bg {
+  flex: 1;
+  background: linear-gradient(180deg, oklch(0.97 0.005 250) 0%, oklch(0.92 0.005 250) 100%);
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Light-surface section card */
+.lcard {
+  background: var(--light-surface);
+  border: 1px solid var(--light-line);
+  border-radius: 16px;
+}
+
+/* Shimmer (skeleton) */
+@keyframes shimmer {
+  0% {
+    background-position: -200px 0;
+  }
+  100% {
+    background-position: 200px 0;
+  }
+}
+.skeleton {
+  background: linear-gradient(90deg, var(--surface) 0%, var(--surface-2) 50%, var(--surface) 100%);
+  background-size: 400px 100%;
+  animation: shimmer 1.4s infinite linear;
+  border-radius: 6px;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}

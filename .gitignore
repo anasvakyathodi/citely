@@ -1,0 +1,16 @@
+node_modules
+dist
+.DS_Store
+.vite
+*.log
+design/
+design.tar.gz
+.aw_docs/
+
+# Build artifacts (regenerable via `npm run build`)
+citely-*.zip
+citely-1.0.0/
+tsconfig.tsbuildinfo
+
+# Test/debug artifacts
+.playwright-mcp/
